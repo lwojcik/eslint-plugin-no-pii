@@ -7,12 +7,10 @@ const CANDIDATE =
 
 const decodeObject = (segment: string): Record<string, unknown> | undefined => {
   try {
-    const json: unknown = JSON.parse(
+    // Segments start with `eyJ` (`{"`), so valid JSON is always an object.
+    return JSON.parse(
       Buffer.from(segment, "base64url").toString("utf8"),
-    );
-    return typeof json === "object" && json !== null && !Array.isArray(json)
-      ? (json as Record<string, unknown>)
-      : undefined;
+    ) as Record<string, unknown>;
   } catch {
     return undefined;
   }
